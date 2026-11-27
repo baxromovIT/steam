@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O‘yin Bozori — o‘yinlar do‘koni</title>
+<style>
+/* ===== Ranglar va asosiy sozlamalar ===== */
+:root{--bg:#f2f4fa;--surface:#fff;--line:#d8deec;--text:#151b2b;--muted:#5b667e;--accent:#4a5df0;--on-accent:#fff;--price:#0b7a4b;--sale:#d6336c;--shadow:0 12px 32px rgba(20,30,60,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1523;--surface:#172134;--line:#2a3750;--text:#e8edf7;--muted:#9aa7c0;--accent:#8794ff;--on-accent:#0e1523;--price:#7ee2a8;--sale:#ff7aa8;--shadow:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1523;--surface:#172134;--line:#2a3750;--text:#e8edf7;--muted:#9aa7c0;--accent:#8794ff;--on-accent:#0e1523;--price:#7ee2a8;--sale:#ff7aa8;--shadow:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+h1,h2,h3,.logo{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;margin:0;letter-spacing:-.3px}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:0;background:var(--accent);color:var(--on-accent);padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:default}
+.icon{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;position:relative;white-space:nowrap}
+.badge{background:var(--sale);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:1px 7px;margin-left:4px}
+
+/* ===== Rasmlar (SVG) ===== */
+.art-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover span,.slide .art h2,#dTop span{position:relative}
+
+/* ===== E’lon chizig‘i va navbar ===== */
+.promo{background:linear-gradient(90deg,#d6336c,#7c3aed);color:#fff;text-align:center;padding:7px 12px;font-weight:700;font-size:14px}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:900;font-size:21px;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,#4a5df0,#d6336c,#f59e0b,#4a5df0);display:inline-block}
+.links{display:flex;gap:4px;align-items:center}
+.links>a,.dd>button{padding:8px 12px;border-radius:8px;font-weight:600;background:none;border:0;cursor:pointer;color:var(--muted)}
+.links>a:hover,.dd>button:hover,.links>a.on{background:var(--bg);color:var(--text)}
+.dd{position:relative}
+.menu{position:absolute;top:100%;left:0;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;display:none}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+.menu button:hover{background:var(--bg)}
+.searchbox{position:relative;flex:1;max-width:380px;margin-left:auto}
+.searchbox input{width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:none;overflow:hidden}
+.sugg.on{display:block}
+.sugg button{display:flex;width:100%;justify-content:space-between;gap:10px;padding:9px 12px;background:none;border:0;cursor:pointer;text-align:left}
+.sugg button:hover{background:var(--bg)}
+.tools{display:flex;gap:8px;align-items:center}
+#burger{display:none}
+
+/* ===== Slayder ===== */
+main{max-width:1180px;margin:0 auto;padding:22px 20px 50px}
+.slider{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.slide{display:none;grid-template-columns:1.7fr 1fr;min-height:340px}
+.slide.on{display:grid}
+.slide .art{padding:26px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.slide .art h2{color:#fff;font-size:clamp(30px,5vw,54px);line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.slide .info{padding:26px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.slide .info p{margin:0;color:var(--muted)}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.dots button{pointer-events:auto;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.dots button[aria-current="true"]{background:#fff}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{font-size:22px;display:block}
+.stat span{color:var(--muted);font-size:14px}
+
+/* ===== Do‘kon ===== */
+.sec{margin-top:34px}
+.sec>.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:99px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.cover{height:135px;display:flex;align-items:flex-end;padding:11px;color:#fff;font:800 18px/1.1 "Trebuchet MS",sans-serif;text-shadow:0 1px 10px rgba(0,0,0,.65);cursor:pointer;border:0;width:100%;text-align:left;position:relative;overflow:hidden}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:17px;cursor:pointer;z-index:2}
+.heart[aria-pressed="true"]{background:var(--sale)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{color:var(--muted);font-size:14px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;color:var(--price)}
+.price s{color:var(--muted);font-weight:400;margin-right:6px}
+.off{background:var(--sale);color:#fff;border-radius:6px;padding:2px 7px;font-weight:800;font-size:14px;margin-right:6px}
+.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;grid-column:1/-1}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mini{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;width:100%}
+.mini i{width:64px;height:64px;border-radius:10px;flex:none;display:block;position:relative;overflow:hidden}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.news article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.news p{color:var(--muted);margin:6px 0 0}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:26px 20px calc(26px + env(safe-area-inset-bottom,0px))}
+.foot{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ===== Savat, oyna, xabar ===== */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
+.veil.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);z-index:31;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:none;flex-direction:column;gap:12px;overflow:auto;box-shadow:var(--shadow)}
+aside.on{display:flex}
+.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.item button{background:none;border:0;color:var(--sale);cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:0;width:min(520px,92vw);box-shadow:var(--shadow);overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .top{height:170px;display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 28px/1 "Trebuchet MS",sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.65);position:relative;overflow:hidden}
+dialog .in{padding:18px;display:flex;flex-direction:column;gap:12px}
+dialog input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;z-index:50;display:none}
+#toast.on{display:block}
+
+@media(max-width:900px){
+  #burger{display:inline-block}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 20px}
+  .links.on{display:flex}
+  .dd:hover .menu,.dd:focus-within .menu{position:static;box-shadow:none;border:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){.slide{grid-template-columns:1fr}.slide .art{min-height:210px}.nav{flex-wrap:wrap;gap:10px}.searchbox{order:5;flex-basis:100%;max-width:none;margin:0}.tools{margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="promo">Qora juma: tanlangan o‘yinlarga 70% gacha chegirma!</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><i></i>O‘yin Bozori</a>
+    <nav class="links" id="links" aria-label="Asosiy menyu">
+      <a class="on" href="#store">Do‘kon</a>
+      <div class="dd"><button aria-haspopup="true">Janrlar ▾</button><div class="menu" id="genreMenu"></div></div>
+      <a href="#sales">Chegirmalar</a>
+      <a href="#free">Bepul</a>
+      <a href="#news">Yangiliklar</a>
+    </nav>
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="O‘yin qidirish…" aria-label="O‘yin qidirish" autocomplete="off">
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="tools">
+      <button class="icon" id="wishBtn" aria-label="Istaklar ro‘yxati">♥ <span class="badge" id="wcnt">0</span></button>
+      <button class="icon" id="cartBtn" aria-label="Savat">Savat <span class="badge" id="cnt">0</span></button>
+      <button class="icon" id="theme" aria-label="Rejimni almashtirish">◐</button>
+      <button class="btn" id="loginBtn">Kirish</button>
+      <button class="icon" id="burger" aria-label="Menyu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="slider" id="slider" aria-label="Tanlangan o‘yinlar"></section>
+  <div class="stats">
+    <div class="stat"><b id="sGames">0</b><span>o‘yin do‘konda</span></div>
+    <div class="stat"><b id="sSale">0</b><span>chegirmada</span></div>
+    <div class="stat"><b id="sFree">0</b><span>bepul o‘yin</span></div>
+    <div class="stat"><b>24/7</b><span>yordam xizmati</span></div>
+  </div>
+
+  <section class="sec" id="store">
+    <div class="head"><h2 id="title">Barcha o‘yinlar</h2>
+      <select id="sort" aria-label="Saralash">
+        <option value="pop">Mashhurlik bo‘yicha</option><option value="new">Yangilari avval</option>
+        <option value="low">Arzonidan qimmatiga</option><option value="high">Qimmatidan arzoniga</option><option value="off">Chegirma bo‘yicha</option>
+      </select></div>
+    <div class="chips" id="chips" role="group" aria-label="Janrlar" style="margin-bottom:14px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="sales"><div class="head"><h2>Eng katta chegirmalar</h2></div><div class="strip" id="saleStrip"></div></section>
+  <section class="sec" id="free"><div class="head"><h2>Bepul o‘ynang</h2></div><div class="strip" id="freeStrip"></div></section>
+  <section class="sec" id="news"><div class="head"><h2>Yangiliklar</h2></div>
+    <div class="news">
+      <article><h3>Qishgi yangilanish keldi</h3><p>"Tog‘ Ruhlari" uchun yangi hududlar va 12 ta yangi qurol qo‘shildi.</p></article>
+      <article><h3>Poyga turniri boshlandi</h3><p>"Neon Poyga" o‘yinchilari uchun haftalik musobaqa va qimmatli sovg‘alar.</p></article>
+      <article><h3>Yangi o‘yin: Sirli Orol 2</h3><p>Davomi kelasi oy chiqadi. Istaklar ro‘yxatiga qo‘shib qo‘ying.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><div class="foot"><span>© 2026 O‘yin Bozori. Namunaviy loyiha.</span>
+<nav><a href="#store">Do‘kon</a><a href="#sales">Chegirmalar</a><a href="#news">Yangiliklar</a><a href="#top">Yuqoriga ↑</a></nav></div></footer>
+
+<div class="veil" id="veil"></div>
+<aside id="cart" aria-label="Savat">
+  <div class="row" style="justify-content:space-between"><h3 id="panelTitle">Savat</h3><button class="btn ghost" data-close>Yopish</button></div>
+  <div id="items"></div>
+  <div class="row" style="justify-content:space-between"><strong>Jami:</strong><strong id="total" class="price">$0.00</strong></div>
+  <button class="btn" id="pay">To‘lovga o‘tish</button>
+</aside>
+
+<dialog id="gameDlg"><div class="top" id="dTop"></div><div class="in" id="dIn"></div></dialog>
+<dialog id="loginDlg"><div class="in">
+  <h3>Hisobga kirish</h3>
+  <input id="user" placeholder="Foydalanuvchi nomi" aria-label="Foydalanuvchi nomi">
+  <input id="pass" type="password" placeholder="Parol" aria-label="Parol">
+  <div class="row"><button class="btn" id="doLogin">Kirish</button><button class="btn ghost" data-dclose>Bekor qilish</button></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== Ma’lumotlar ===== */
+const G=[
+{id:1,n:"Quyosh Qal’asi",g:"Sarguzasht",p:29.99,o:0,r:96,y:2026,c:["#f59e0b","#b91c1c"],d:"Qadimiy qal’a ichidagi sirlarni oching va yo‘qolgan quyosh toshini toping."},
+{id:2,n:"Neon Poyga",g:"Poyga",p:19.99,o:30,r:91,y:2025,c:["#06b6d4","#7c3aed"],d:"Kechki shahar ko‘chalarida tezlik va uslub bellashuvi."},
+{id:3,n:"Tog‘ Ruhlari",g:"Rolli",p:39.99,o:25,r:94,y:2026,c:["#16a34a","#134e4a"],d:"Katta ochiq dunyo, ruhlar bilan do‘stlashing yoki jang qiling."},
+{id:4,n:"Kosmik Bekat",g:"Strategiya",p:24.99,o:0,r:88,y:2024,c:["#6366f1","#0f172a"],d:"Orbitadagi bekatni boshqaring: resurs, odamlar va xavfsizlik."},
+{id:5,n:"Chempion Zarbasi",g:"Sport",p:14.99,o:50,r:82,y:2025,c:["#ef4444","#7f1d1d"],d:"Boks ringida karyerangizni noldan chempionlikkacha olib boring."},
+{id:6,n:"Sirli Orol",g:"Sarguzasht",p:0,o:0,r:85,y:2023,c:["#14b8a6","#0e7490"],d:"Bepul sarguzasht: orolda qolib ketdingiz, chiqish yo‘lini toping."},
+{id:7,n:"Temir Legion",g:"Strategiya",p:34.99,o:40,r:90,y:2026,c:["#78716c","#1c1917"],d:"Qo‘shin to‘plang, hududlarni egallang, imperiya quring."},
+{id:8,n:"Bulutlar Ustidagi Yo‘l",g:"Rolli",p:27.5,o:0,r:93,y:2025,c:["#38bdf8","#4f46e5"],d:"Osmondagi suzuvchi orollar bo‘ylab hikoyaga boy sayohat."},
+{id:9,n:"Drift Shahri",g:"Poyga",p:22.99,o:15,r:86,y:2024,c:["#f97316","#be185d"],d:"Drift musobaqalari, mashinangizni o‘zingiz sozlang."},
+{id:10,n:"Futbol Ustalari",g:"Sport",p:0,o:0,r:79,y:2025,c:["#22c55e","#166534"],d:"Bepul futbol: do‘stlar bilan onlayn o‘ynang."},
+{id:11,n:"Zulmat Ovchisi",g:"Rolli",p:44.99,o:70,r:92,y:2023,c:["#a855f7","#1e1b4b"],d:"Qorong‘i dunyoda jonivorlarni ovlang va qurolingizni yangilang."},
+{id:12,n:"Shahar Quruvchi",g:"Strategiya",p:18.99,o:20,r:87,y:2026,c:["#eab308","#854d0e"],d:"Bo‘sh yerdan gullab-yashnagan shahar yarating."}
+];
+
+/* ===== O‘yin rasmlari (SVG chizmalar, 200x110 maydonda) ===== */
+const S={
+1:`<circle cx="150" cy="38" r="22" fill="#fde68a" opacity=".9"/><path d="M20 110V70h12v-8h8v8h10V55h8v-9h6v9h8v15h10v-12h8v12h12v40z" fill="#000" opacity=".45"/><rect x="62" y="82" width="8" height="14" rx="4" fill="#fde68a"/>`,
+2:`<path d="M0 30h60M20 45h90M140 25h60" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M0 80h200v30H0z" fill="#000" opacity=".4"/><path d="M0 98h30M50 98h30M100 98h30M150 98h30" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M68 76l14-15h34l14 15z" fill="#fff" opacity=".85"/><rect x="50" y="74" width="96" height="14" rx="6" fill="#fff" opacity=".95"/><circle cx="76" cy="90" r="7" fill="#111"/><circle cx="122" cy="90" r="7" fill="#111"/>`,
+3:`<circle cx="160" cy="25" r="10" fill="#fff" opacity=".7"/><path d="M0 110L45 45l25 30 30-45 40 60 25-25 35 45z" fill="#000" opacity=".35"/><path d="M45 45l-9 13 9-4 8 6z" fill="#fff" opacity=".85"/><path d="M100 30l-8 12 8-3 7 5z" fill="#fff" opacity=".85"/>`,
+4:`<g fill="#fff"><circle cx="20" cy="20" r="1.5"/><circle cx="70" cy="12" r="1"/><circle cx="170" cy="22" r="1.5"/><circle cx="120" cy="92" r="1"/><circle cx="30" cy="85" r="1.5"/><circle cx="185" cy="80" r="1"/></g><rect x="40" y="52" width="120" height="6" fill="#fff" opacity=".6"/><rect x="40" y="38" width="22" height="34" fill="#93c5fd" opacity=".75"/><rect x="138" y="38" width="22" height="34" fill="#93c5fd" opacity=".75"/><circle cx="100" cy="55" r="17" fill="#fff" opacity=".9"/><circle cx="100" cy="55" r="7" fill="#6366f1"/>`,
+5:`<path d="M100 8v14M60 20l8 11M140 20l-8 11M30 45h14M156 45h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="70" y="30" width="60" height="50" rx="24" fill="#fff" opacity=".95"/><rect x="82" y="76" width="36" height="18" rx="4" fill="#000" opacity=".4"/><path d="M82 54h36" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>`,
+6:`<circle cx="45" cy="28" r="14" fill="#fde68a" opacity=".9"/><path d="M0 88q50-12 100 0t100 0v22H0z" fill="#fff" opacity=".3"/><ellipse cx="100" cy="84" rx="58" ry="12" fill="#fde68a" opacity=".95"/><path d="M100 82V46" stroke="#7c2d12" stroke-width="4"/><path d="M100 46q-25-12-38 4M100 46q-8-22-30-18M100 46q25-12 38 4M100 46q8-22 30-18" stroke="#166534" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+7:`<path d="M45 30l25 42M155 30l-25 42" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M100 14l36 11v30c0 20-15 34-36 44-21-10-36-24-36-44V25z" fill="#fff" opacity=".9"/><path d="M100 14v85" stroke="#000" stroke-width="3" opacity=".3"/><path d="M64 50h72" stroke="#000" stroke-width="3" opacity=".3"/>`,
+8:`<g fill="#fff" opacity=".9"><ellipse cx="45" cy="30" rx="26" ry="9"/><ellipse cx="62" cy="25" rx="16" ry="8"/><ellipse cx="150" cy="82" rx="32" ry="10"/><ellipse cx="172" cy="76" rx="16" ry="8"/><ellipse cx="30" cy="92" rx="22" ry="7"/></g><path d="M70 62h60l-12 24h-36z" fill="#000" opacity=".4"/><path d="M68 62q32-20 64 0z" fill="#86efac"/><path d="M100 50V38l10 5-10 5" fill="#ef4444"/>`,
+9:`<path d="M0 102Q70 102 100 72T200 40" stroke="#000" stroke-width="14" fill="none" opacity=".35"/><path d="M0 108Q75 108 105 78T200 48" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-dasharray="6 6"/><g transform="rotate(-25 100 62)"><rect x="68" y="52" width="64" height="22" rx="9" fill="#fff" opacity=".95"/><rect x="88" y="44" width="28" height="12" rx="5" fill="#fff" opacity=".75"/><circle cx="82" cy="76" r="5" fill="#111"/><circle cx="120" cy="76" r="5" fill="#111"/></g><g fill="#fff" opacity=".4"><circle cx="40" cy="88" r="6"/><circle cx="26" cy="96" r="9"/></g>`,
+10:`<rect y="76" width="200" height="34" fill="#000" opacity=".3"/><path d="M0 92h200M100 76v34" stroke="#fff" stroke-width="2" opacity=".6"/><circle cx="100" cy="48" r="26" fill="#fff"/><path d="M100 33l12 9-4 14H92l-4-14z" fill="#111"/><path d="M100 33V23M112 42l11-4M108 56l8 10M92 56l-8 10M88 42l-11-4" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`,
+11:`<circle cx="150" cy="30" r="18" fill="#fef3c7" opacity=".9"/><path d="M0 110V85l15-15 10 12 15-22 12 25 18-18 14 18 16-24 14 26 14-14 14 20v13z" fill="#000" opacity=".5"/><ellipse cx="90" cy="68" rx="28" ry="24" fill="#000" opacity=".6"/><g fill="#fbbf24"><ellipse cx="80" cy="62" rx="6" ry="3.5"/><ellipse cx="100" cy="62" rx="6" ry="3.5"/></g><path d="M78 78l5 6 5-6 5 6 5-6 5 6 5-6" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`,
+12:`<circle cx="165" cy="22" r="12" fill="#fde68a" opacity=".85"/><g fill="#000" opacity=".4"><rect x="20" y="60" width="26" height="50"/><rect x="52" y="40" width="30" height="70"/><rect x="88" y="55" width="24" height="55"/><rect x="118" y="30" width="32" height="80"/><rect x="156" y="65" width="28" height="45"/></g><g fill="#fde68a" opacity=".9"><rect x="58" y="48" width="6" height="6"/><rect x="70" y="48" width="6" height="6"/><rect x="58" y="64" width="6" height="6"/><rect x="124" y="38" width="6" height="6"/><rect x="138" y="38" width="6" height="6"/><rect x="124" y="54" width="6" height="6"/><rect x="138" y="54" width="6" height="6"/><rect x="94" y="64" width="6" height="6"/></g>`
+};
+const art=g=>`<svg class="art-svg" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[g.id]}</svg>`;
+
+const $=s=>document.querySelector(s);
+const fin=g=>+(g.p*(1-g.o/100)).toFixed(2);
+const money=v=>v?"$"+v.toFixed(2):"Bepul";
+const grad=g=>`linear-gradient(135deg,${g.c[0]},${g.c[1]})`;
+const stars=r=>"★".repeat(Math.round(r/20))+"☆".repeat(5-Math.round(r/20));
+const priceHTML=g=>(g.o?`<span class="off">-${g.o}%</span><s>${money(g.p)}</s>`:"")+money(fin(g));
+let genre="Hammasi",cart=new Set(),wish=new Set(),panel="cart",slide=0,timer;
+
+/* ===== Xabar ===== */
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2000)}
+
+/* ===== Slayder ===== */
+const F=[G[0],G[10],G[2]];
+function drawSlider(){
+  $("#slider").innerHTML=F.map((g,i)=>`<div class="slide ${i==slide?"on":""}"><div class="art" style="background:${grad(g)}">${art(g)}<h2>${g.n}</h2></div>
+  <div class="info"><h3>${i==0?"Haftaning tanlovi":i==1?"Eng katta chegirma":"Muxlislar sevimlisi"}</h3><p>${g.d}</p>
+  <div class="meta">${g.g} · ${stars(g.r)} ${g.r}%</div>
+  <div class="row"><span class="price">${priceHTML(g)}</span></div>
+  <div class="row"><button class="btn" data-add="${g.id}">Savatga qo‘shish</button><button class="btn ghost" data-open="${g.id}">Batafsil</button></div></div></div>`).join("")
+  +`<button class="arrow l" data-go="-1" aria-label="Oldingi">‹</button><button class="arrow r" data-go="1" aria-label="Keyingi">›</button>
+  <div class="dots">${F.map((_,i)=>`<button data-dot="${i}" aria-label="${i+1}-slayd" aria-current="${i==slide}"></button>`).join("")}</div>`;
+}
+function go(n){slide=(n+F.length)%F.length;drawSlider();auto()}
+function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>{slide=(slide+1)%F.length;drawSlider()},6000)}
+
+/* ===== Do‘kon ===== */
+function chips(){
+  const gs=["Hammasi",...new Set(G.map(x=>x.g))];
+  $("#chips").innerHTML=gs.map(x=>`<button class="chip" aria-pressed="${x==genre}" data-g="${x}">${x}</button>`).join("");
+  $("#genreMenu").innerHTML=gs.map(x=>`<button data-g="${x}" data-jump>${x}</button>`).join("");
+}
+function card(g){return `<article class="card"><button class="cover" style="background:${grad(g)}" data-open="${g.id}">${art(g)}<span>${g.n}</span></button>
+<button class="heart" data-wish="${g.id}" aria-pressed="${wish.has(g.id)}" aria-label="Istaklarga qo‘shish">♥</button>
+<div class="body"><div class="meta">${g.g} · ${g.y}</div><div class="meta" aria-label="Reyting">${stars(g.r)} ${g.r}%</div>
+<div class="buy"><span class="price">${priceHTML(g)}</span><button class="btn" data-add="${g.id}" ${cart.has(g.id)?"disabled":""}>${cart.has(g.id)?"Savatda":"Qo‘shish"}</button></div></div></article>`}
+function grid(){
+  const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  const L=G.filter(x=>(genre=="Hammasi"||x.g==genre)&&x.n.toLowerCase().includes(q));
+  L.sort((a,b)=>s=="low"?fin(a)-fin(b):s=="high"?fin(b)-fin(a):s=="off"?b.o-a.o:s=="new"?b.y-a.y:b.r-a.r);
+  $("#title").textContent=genre=="Hammasi"?"Barcha o‘yinlar":genre;
+  $("#grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty">Hech narsa topilmadi. Boshqa so‘z yoki janrni sinab ko‘ring.</div>`;
+}
+const mini=g=>`<button class="mini" data-open="${g.id}"><i style="background:${grad(g)}">${art(g)}</i><span><strong>${g.n}</strong><br><span class="price">${priceHTML(g)}</span></span></button>`;
+function strips(){
+  $("#saleStrip").innerHTML=[...G].filter(g=>g.o).sort((a,b)=>b.o-a.o).slice(0,4).map(mini).join("");
+  $("#freeStrip").innerHTML=G.filter(g=>!g.p).map(mini).join("");
+  $("#sGames").textContent=G.length;$("#sSale").textContent=G.filter(g=>g.o).length;$("#sFree").textContent=G.filter(g=>!g.p).length;
+}
+
+/* ===== Qidiruv takliflari ===== */
+function suggest(){
+  const q=$("#q").value.trim().toLowerCase(),b=$("#sugg");
+  const L=q?G.filter(g=>g.n.toLowerCase().includes(q)).slice(0,5):[];
+  b.innerHTML=L.map(g=>`<button data-open="${g.id}"><span>${g.n}</span><span class="price">${money(fin(g))}</span></button>`).join("");
+  b.classList.toggle("on",L.length>0);
+}
+
+/* ===== Savat va istaklar paneli ===== */
+function render(){
+  $("#cnt").textContent=cart.size;$("#wcnt").textContent=wish.size;
+  const src=panel=="cart"?cart:wish,L=G.filter(g=>src.has(g.id));
+  $("#panelTitle").textContent=panel=="cart"?"Savat":"Istaklar ro‘yxati";
+  $("#items").innerHTML=L.length?L.map(g=>`<div class="item"><span>${g.n}<br><span class="meta">${money(fin(g))}</span></span><span>${panel=="wish"?`<button data-add="${g.id}" style="color:var(--accent)">Savatga</button> `:""}<button data-rm="${g.id}">Olib tashlash</button></span></div>`).join(""):`<p class="meta">${panel=="cart"?"Savat bo‘sh. O‘yin qo‘shing.":"Hozircha hech narsa yo‘q. ♥ tugmasini bosing."}</p>`;
+  const sum=G.filter(g=>cart.has(g.id)).reduce((a,g)=>a+fin(g),0);
+  $("#total").textContent="$"+sum.toFixed(2);
+  $("#pay").style.display=panel=="cart"?"":"none";$("#pay").disabled=!cart.size;
+}
+function openPanel(p){panel=p;render();$("#cart").classList.add("on");$("#veil").classList.add("on")}
+function closeAll(){$("#cart").classList.remove("on");$("#veil").classList.remove("on");$("#links").classList.remove("on")}
+function refresh(){render();grid();drawSlider()}
+
+/* ===== Batafsil oyna ===== */
+function openGame(id){
+  const g=G.find(x=>x.id==id);$("#sugg").classList.remove("on");
+  $("#dTop").style.background=grad(g);$("#dTop").innerHTML=art(g)+`<span>${g.n}</span>`;
+  $("#dIn").innerHTML=`<div class="meta">${g.g} · ${g.y} · ${stars(g.r)} ${g.r}% ijobiy sharhlar</div><p style="margin:0">${g.d}</p>
+  <div class="row" style="justify-content:space-between"><span class="price">${priceHTML(g)}</span>
+  <span class="row"><button class="btn" data-add="${g.id}" ${cart.has(g.id)?"disabled":""}>${cart.has(g.id)?"Savatda":"Savatga qo‘shish"}</button>
+  <button class="btn ghost" data-wish="${g.id}">${wish.has(g.id)?"Istakdan olib tashlash":"♥ Istaklarga"}</button>
+  <button class="btn ghost" data-dclose>Yopish</button></span></div>`;
+  if(!$("#gameDlg").open)$("#gameDlg").showModal();
+}
+
+/* ===== Hodisalar ===== */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");
+  if(!e.target.closest(".searchbox"))$("#sugg").classList.remove("on");
+  if(!t)return;
+  const d=t.dataset;
+  if(d.add){cart.add(+d.add);toast("Savatga qo‘shildi");refresh();if($("#gameDlg").open)openGame(d.add)}
+  if(d.rm){(panel=="cart"?cart:wish).delete(+d.rm);refresh()}
+  if(d.wish){const i=+d.wish;wish.has(i)?wish.delete(i):wish.add(i);toast(wish.has(i)?"Istaklarga qo‘shildi":"Istaklardan olib tashlandi");refresh();if($("#gameDlg").open)openGame(i)}
+  if(d.open)openGame(d.open);
+  if(d.g){genre=d.g;chips();grid();if(d.jump!==undefined){$("#links").classList.remove("on");$("#store").scrollIntoView()}}
+  if(d.go)go(slide+ +d.go);
+  if(d.dot)go(+d.dot);
+  if(d.close!==undefined)closeAll();
+  if(d.dclose!==undefined)t.closest("dialog").close();
+  if(t.id=="cartBtn")openPanel("cart");
+  if(t.id=="wishBtn")openPanel("wish");
+  if(t.id=="burger")$("#links").classList.toggle("on");
+  if(t.id=="loginBtn")$("#loginDlg").showModal();
+  if(t.id=="doLogin"){const u=$("#user").value.trim();if(!u){toast("Foydalanuvchi nomini kiriting");return}$("#loginDlg").close();$("#loginBtn").textContent=u;toast("Xush kelibsiz, "+u+"!")}
+  if(t.id=="pay")toast("Bu namunaviy sahifa: haqiqiy to‘lov ulanmagan");
+  if(t.id=="theme"){const r=document.documentElement,dark=matchMedia("(prefers-color-scheme:dark)").matches,cur=r.dataset.theme||(dark?"dark":"light");r.dataset.theme=cur=="dark"?"light":"dark"}
+});
+$("#veil").addEventListener("click",closeAll);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target==d)d.close()}));
+$("#q").addEventListener("input",()=>{grid();suggest()});
+$("#sort").addEventListener("change",grid);
+$("#slider").addEventListener("mouseenter",()=>clearInterval(timer));
+$("#slider").addEventListener("mouseleave",auto);
+
+drawSlider();chips();grid();strips();render();auto();
+</script>
+</body>
+</html>
+
+
+
+
+
+
